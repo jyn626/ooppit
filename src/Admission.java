@@ -7,6 +7,7 @@ public class Admission {
     private String program;
     private String status;
     private double fee;
+    private boolean loggedIn;
 
     public Admission(String admissionId, List<String> requirements, String program, double fee) {
         this.admissionId = admissionId;
@@ -14,10 +15,27 @@ public class Admission {
         this.program = program;
         this.fee = fee;
         this.status = "Pending";
+        this.loggedIn = false;
     }
 
-    public boolean verifyRequirements(List<String> submittedRequirements) {
-        System.out.println("Verifying requirements for admission " + admissionId + "...");
+    public String login() {
+        if (admissionId != null && !admissionId.isEmpty()) {
+            loggedIn = true;
+            return "Login successful. Admission account " + admissionId + " is now active.";
+        }
+        return "Login failed: invalid admission ID.";
+    }
+
+    public void logout() {
+        loggedIn = false;
+    }
+
+    public String verifyRequirements(List<String> submittedRequirements) {
+        if (!loggedIn) {
+            return "Please log in before verifying requirements.";
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("Verifying requirements for admission ").append(admissionId).append("...\n");
         List<String> missing = new ArrayList<>();
         for (String req : requirements) {
             if (!submittedRequirements.contains(req)) {
@@ -26,30 +44,37 @@ public class Admission {
         }
 
         if (missing.isEmpty()) {
-            System.out.println("All requirements verified for admission " + admissionId + ".");
-            return true;
+            sb.append("Result: PASSED. All requirements verified.");
         } else {
-            System.out.println("Missing requirements: " + missing);
-            return false;
+            sb.append("Result: FAILED. Missing requirements: ").append(missing);
         }
+        return sb.toString();
     }
 
-    public void acceptApplication() {
+    public String acceptApplication() {
+        if (!loggedIn) {
+            return "Please log in before accepting applications.";
+        }
         this.status = "Accepted";
-        System.out.println("Application " + admissionId + " for program " + program + " has been accepted.");
+        return "Application " + admissionId + " for program " + program + " has been accepted.";
     }
 
-    public void rejectApplication(String reason) {
+    public String rejectApplication(String reason) {
+        if (!loggedIn) {
+            return "Please log in before rejecting applications.";
+        }
+        if (reason == null || reason.trim().isEmpty()) {
+            reason = "Incomplete requirements";
+        }
         this.status = "Rejected";
-        System.out.println("Application " + admissionId + " for program " + program + " has been rejected. Reason: " + reason);
+        return "Application " + admissionId + " for program " + program + " has been rejected. Reason: " + reason.trim();
     }
 
     public String checkStatus() {
-        System.out.println("Admission " + admissionId + " status: " + status);
-        return status;
+        return "Admission " + admissionId + " status: " + status;
     }
 
-    public double calculateFee(double discountRate) {
+    public String calculateFee(double discountRate) {
         if (discountRate < 0) {
             discountRate = 0;
         }
@@ -57,8 +82,10 @@ public class Admission {
             discountRate = 1;
         }
         double total = fee - (fee * discountRate);
-        System.out.println("Calculated fee for " + program + " (discount " + (discountRate * 100) + "%): " + total);
-        return total;
+        return "Program: " + program
+                + "\nBase Fee: " + fee
+                + "\nDiscount: " + (discountRate * 100) + "%"
+                + "\nTotal Fee: " + total;
     }
 
     public String getAdmissionId() {
@@ -81,14 +108,17 @@ public class Admission {
         return fee;
     }
 
+    public boolean isLoggedIn() {
+        return loggedIn;
+    }
+
     @Override
     public String toString() {
-        return "Admission{" +
-                "admissionId='" + admissionId + '\'' +
-                ", requirements=" + requirements +
-                ", program='" + program + '\'' +
-                ", status='" + status + '\'' +
-                ", fee=" + fee +
-                '}';
+        return "Admission ID: " + admissionId
+                + "\nRequirements: " + requirements
+                + "\nProgram: " + program
+                + "\nStatus: " + status
+                + "\nFee: " + fee
+                + "\nLogged In: " + (loggedIn ? "Yes" : "No");
     }
 }

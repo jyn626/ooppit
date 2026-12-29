@@ -15,37 +15,44 @@ public class Parent {
         this.loggedIn = false;
     }
 
-    public void login() {
+    public String login() {
         if (parentId != null && !parentId.isEmpty()) {
             loggedIn = true;
-            System.out.println(name + " (Parent ID: " + parentId + ") logged in successfully.");
-        } else {
-            System.out.println("Login failed: invalid parent ID.");
+            return "Login successful. Welcome, " + name + " (Parent ID: " + parentId + ").";
         }
+        return "Login failed: invalid parent ID.";
     }
 
-    public void sendInquiry(String inquiry) {
+    public void logout() {
+        loggedIn = false;
+    }
+
+    public String sendInquiry(String inquiry) {
         if (!loggedIn) {
-            System.out.println("Please log in before sending an inquiry.");
-            return;
+            return "Please log in before sending an inquiry.";
         }
-        System.out.println("Parent " + name + " sent inquiry regarding student " + studentIdLink + ": " + inquiry);
+        if (inquiry == null || inquiry.trim().isEmpty()) {
+            return "Inquiry cannot be empty.";
+        }
+        return "Parent " + name + " sent inquiry regarding student " + studentIdLink + ": " + inquiry.trim();
     }
 
-    public void requestMeeting(String preferredDate) {
+    public String requestMeeting(String preferredDate) {
         if (!loggedIn) {
-            System.out.println("Please log in before requesting a meeting.");
-            return;
+            return "Please log in before requesting a meeting.";
         }
-        System.out.println("Parent " + name + " requested a meeting on " + preferredDate + " for student " + studentIdLink + ".");
+        if (preferredDate == null || preferredDate.trim().isEmpty()) {
+            return "Preferred date is required.";
+        }
+        return "Parent " + name + " requested a meeting on " + preferredDate.trim() + " for student " + studentIdLink + ".";
     }
 
-    public void readAnnouncement(String announcement) {
-        System.out.println("Parent " + name + " read announcement: " + announcement);
+    public String readAnnouncement(String announcement) {
+        return "Parent " + name + " read announcement: " + announcement;
     }
 
-    public void trackInquiry(String inquiryId, String status) {
-        System.out.println("Inquiry " + inquiryId + " status for " + name + ": " + status);
+    public String trackInquiry(String inquiryId, String status) {
+        return "Inquiry " + inquiryId + " status for " + name + ": " + status;
     }
 
     public String getParentId() {
@@ -74,12 +81,11 @@ public class Parent {
 
     @Override
     public String toString() {
-        return "Parent{" +
-                "parentId='" + parentId + '\'' +
-                ", name='" + name + '\'' +
-                ", studentIdLink='" + studentIdLink + '\'' +
-                ", email='" + email + '\'' +
-                ", contactNumber='" + contactNumber + '\'' +
-                '}';
+        return "Parent ID: " + parentId
+                + "\nName: " + name
+                + "\nLinked Student ID: " + studentIdLink
+                + "\nEmail: " + email
+                + "\nContact Number: " + contactNumber
+                + "\nLogged In: " + (loggedIn ? "Yes" : "No");
     }
 }

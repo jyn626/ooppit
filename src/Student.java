@@ -15,37 +15,44 @@ public class Student {
         this.loggedIn = false;
     }
 
-    public void login() {
+    public String login() {
         if (studentId != null && !studentId.isEmpty()) {
             loggedIn = true;
-            System.out.println(name + " (Student ID: " + studentId + ") logged in successfully.");
-        } else {
-            System.out.println("Login failed: invalid student ID.");
+            return "Login successful. Welcome, " + name + " (Student ID: " + studentId + ").";
         }
+        return "Login failed: invalid student ID.";
     }
 
-    public void sendRequest(String request) {
+    public void logout() {
+        loggedIn = false;
+    }
+
+    public String sendRequest(String request) {
         if (!loggedIn) {
-            System.out.println("Please log in before sending a request.");
-            return;
+            return "Please log in before sending a request.";
         }
-        System.out.println("Student " + name + " sent request: " + request);
+        if (request == null || request.trim().isEmpty()) {
+            return "Request cannot be empty.";
+        }
+        return "Student " + name + " sent request: " + request.trim();
     }
 
-    public void bookAppointment(String purpose, String date) {
+    public String bookAppointment(String purpose, String date) {
         if (!loggedIn) {
-            System.out.println("Please log in before booking an appointment.");
-            return;
+            return "Please log in before booking an appointment.";
         }
-        System.out.println("Student " + name + " booked an appointment for '" + purpose + "' on " + date + ".");
+        if (purpose == null || purpose.trim().isEmpty() || date == null || date.trim().isEmpty()) {
+            return "Purpose and date are required.";
+        }
+        return "Student " + name + " booked an appointment for '" + purpose.trim() + "' on " + date.trim() + ".";
     }
 
-    public void viewAnnouncement(String announcement) {
-        System.out.println("Announcement for " + name + ": " + announcement);
+    public String viewAnnouncement(String announcement) {
+        return "Announcement for " + name + ": " + announcement;
     }
 
-    public void checkStatus(String requestType, String status) {
-        System.out.println("Status of " + requestType + " for " + name + ": " + status);
+    public String checkStatus(String requestType, String status) {
+        return "Status of " + requestType + " for " + name + ": " + status;
     }
 
     public String getStudentId() {
@@ -74,12 +81,11 @@ public class Student {
 
     @Override
     public String toString() {
-        return "Student{" +
-                "studentId='" + studentId + '\'' +
-                ", name='" + name + '\'' +
-                ", course='" + course + '\'' +
-                ", email='" + email + '\'' +
-                ", contactNumber='" + contactNumber + '\'' +
-                '}';
+        return "Student ID: " + studentId
+                + "\nName: " + name
+                + "\nCourse: " + course
+                + "\nEmail: " + email
+                + "\nContact Number: " + contactNumber
+                + "\nLogged In: " + (loggedIn ? "Yes" : "No");
     }
 }
