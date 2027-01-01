@@ -1,4 +1,3 @@
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -7,9 +6,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -26,9 +23,7 @@ public class LoginFrame extends JFrame {
         this.state = state;
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(560, 420);
-        setLocationRelativeTo(null);
-        getContentPane().setBackground(UiUtil.BG);
+        UiUtil.styleWindow(this, 560, 420);
         setLayout(new BorderLayout());
 
         add(UiUtil.titleLabel("School Management System - Login"), BorderLayout.NORTH);
@@ -48,7 +43,6 @@ public class LoginFrame extends JFrame {
         UiUtil.addRow(center, c, 1, "ID Number:", idField);
 
         JPanel buttonRow = UiUtil.buttonBar();
-        buttonRow.setBorder(BorderFactory.createEmptyBorder());
         buttonRow.add(loginBtn);
         buttonRow.add(exitBtn);
 
@@ -69,13 +63,7 @@ public class LoginFrame extends JFrame {
 
         add(center, BorderLayout.CENTER);
 
-        JLabel footer = new JLabel("  Tip: Select a role to auto-fill the sample ID, then click Login.");
-        footer.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(1, 0, 0, 0, Color.GRAY),
-                BorderFactory.createEmptyBorder(5, 5, 5, 5)));
-        footer.setOpaque(true);
-        footer.setBackground(UiUtil.BG);
-        add(footer, BorderLayout.SOUTH);
+        add(UiUtil.footerLabel("  Tip: Select a role to auto-fill the sample ID, then click Login."), BorderLayout.SOUTH);
 
         roleCombo.addActionListener(e -> fillSelectedRoleId());
         loginBtn.addActionListener(e -> doLogin());
@@ -193,13 +181,7 @@ public class LoginFrame extends JFrame {
     }
 
     public static void main(String[] args) {
-        try {
-            UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-        } catch (Exception ignored) {
-            // default LAF
-        }
-        UIManager.put("Panel.background", UiUtil.BG);
-        UIManager.put("OptionPane.background", UiUtil.BG);
+        UiUtil.installLookAndFeel();
 
         SwingUtilities.invokeLater(() -> {
             AppState state = new AppState();

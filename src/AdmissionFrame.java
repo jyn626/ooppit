@@ -1,4 +1,3 @@
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -6,7 +5,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.util.ArrayList;
@@ -37,9 +35,9 @@ public class AdmissionFrame extends JFrame {
 
         JPanel info = new JPanel(new GridBagLayout());
         info.setBackground(UiUtil.PANEL_BG);
-        info.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.GRAY), "Application Information"));
+        info.setBorder(UiUtil.titledBorder("Application Information"));
         GridBagConstraints ic = UiUtil.baseGbc();
-        statusValueLabel = new JLabel(state.getAdmission().getStatus());
+        statusValueLabel = UiUtil.statusLabel(state.getAdmission().getStatus());
         UiUtil.addRow(info, ic, 0, "Admission ID:", new JLabel(state.getAdmission().getAdmissionId()));
         UiUtil.addRow(info, ic, 1, "Program:", new JLabel(state.getAdmission().getProgram()));
         UiUtil.addRow(info, ic, 2, "Base Fee:", new JLabel(String.valueOf(state.getAdmission().getFee())));
@@ -49,7 +47,7 @@ public class AdmissionFrame extends JFrame {
 
         JPanel form = new JPanel(new GridBagLayout());
         form.setBackground(UiUtil.PANEL_BG);
-        form.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.GRAY), "Quick Actions (sample values pre-filled)"));
+        form.setBorder(UiUtil.titledBorder("Quick Actions (sample values pre-filled)"));
         GridBagConstraints c = UiUtil.baseGbc();
 
         JTextField submittedField = UiUtil.textField(35);
@@ -89,13 +87,7 @@ public class AdmissionFrame extends JFrame {
 
         add(main, BorderLayout.CENTER);
 
-        JLabel footer = new JLabel("  Logged in as Admission: " + state.getAdmission().getAdmissionId());
-        footer.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(1, 0, 0, 0, Color.GRAY),
-                BorderFactory.createEmptyBorder(5, 5, 5, 5)));
-        footer.setOpaque(true);
-        footer.setBackground(UiUtil.BG);
-        add(footer, BorderLayout.SOUTH);
+        add(UiUtil.footerLabel("  Logged in as Admission: " + state.getAdmission().getAdmissionId()), BorderLayout.SOUTH);
 
         verifyBtn.addActionListener(e -> UiUtil.appendOutput(output, state.getAdmission().verifyRequirements(parseCsv(submittedField.getText()))));
 

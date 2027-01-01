@@ -1,4 +1,3 @@
-import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -6,7 +5,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 
@@ -34,7 +32,7 @@ public class InstructorFrame extends JFrame {
 
         JPanel info = new JPanel(new GridBagLayout());
         info.setBackground(UiUtil.PANEL_BG);
-        info.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.GRAY), "Account Information"));
+        info.setBorder(UiUtil.titledBorder("Account Information"));
         GridBagConstraints ic = UiUtil.baseGbc();
         UiUtil.addRow(info, ic, 0, "Instructor ID:", new JLabel(state.getInstructor().getInstructorId()));
         UiUtil.addRow(info, ic, 1, "Name:", new JLabel(state.getInstructor().getFullName()));
@@ -44,7 +42,7 @@ public class InstructorFrame extends JFrame {
 
         JPanel form = new JPanel(new GridBagLayout());
         form.setBackground(UiUtil.PANEL_BG);
-        form.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.GRAY), "Quick Actions (sample values pre-filled)"));
+        form.setBorder(UiUtil.titledBorder("Quick Actions (sample values pre-filled)"));
         GridBagConstraints c = UiUtil.baseGbc();
 
         JTextField studentIdField = UiUtil.textField(15);
@@ -93,13 +91,7 @@ public class InstructorFrame extends JFrame {
 
         add(main, BorderLayout.CENTER);
 
-        JLabel footer = new JLabel("  Logged in as Instructor: " + state.getInstructor().getInstructorId());
-        footer.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(1, 0, 0, 0, Color.GRAY),
-                BorderFactory.createEmptyBorder(5, 5, 5, 5)));
-        footer.setOpaque(true);
-        footer.setBackground(UiUtil.BG);
-        add(footer, BorderLayout.SOUTH);
+        add(UiUtil.footerLabel("  Logged in as Instructor: " + state.getInstructor().getInstructorId()), BorderLayout.SOUTH);
 
         scheduleBtn.addActionListener(e -> UiUtil.appendOutput(output, state.getInstructor().viewSchedule()));
 
