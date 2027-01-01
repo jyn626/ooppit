@@ -20,8 +20,7 @@ public class InstructorFrame extends JFrame {
         this.loginFrame = loginFrame;
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(860, 620);
-        setLocationRelativeTo(null);
+        UiUtil.styleWindow(this, 1000, 780);
         getContentPane().setBackground(UiUtil.BG);
         setLayout(new BorderLayout());
 

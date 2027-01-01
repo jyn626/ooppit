@@ -20,8 +20,7 @@ public class OSAFrame extends JFrame {
         this.loginFrame = loginFrame;
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(820, 600);
-        setLocationRelativeTo(null);
+        UiUtil.styleWindow(this, 980, 740);
         getContentPane().setBackground(UiUtil.BG);
         setLayout(new BorderLayout());
 

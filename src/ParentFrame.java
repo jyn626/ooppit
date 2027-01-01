@@ -20,8 +20,7 @@ public class ParentFrame extends JFrame {
         this.loginFrame = loginFrame;
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(760, 540);
-        setLocationRelativeTo(null);
+        UiUtil.styleWindow(this, 900, 660);
         getContentPane().setBackground(UiUtil.BG);
         setLayout(new BorderLayout());
 

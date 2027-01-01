@@ -1,14 +1,16 @@
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import java.awt.Color;
-import java.awt.FlowLayout;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
+import java.awt.GridLayout;
 import java.awt.Insets;
 
 public final class UiUtil {
@@ -91,10 +93,18 @@ public final class UiUtil {
     }
 
     public static JPanel buttonBar() {
-        JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 5));
+        JPanel panel = new JPanel(new GridLayout(0, 4, 8, 6));
         panel.setBackground(PANEL_BG);
-        panel.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Color.GRAY));
+        panel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, Color.GRAY),
+                BorderFactory.createEmptyBorder(6, 0, 0, 0)));
         return panel;
+    }
+
+    public static void styleWindow(JFrame frame, int width, int height) {
+        frame.setSize(width, height);
+        frame.setMinimumSize(new Dimension(width, height));
+        frame.setLocationRelativeTo(null);
     }
 
     public static JLabel titleLabel(String text) {

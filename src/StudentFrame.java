@@ -21,8 +21,7 @@ public class StudentFrame extends JFrame {
         this.loginFrame = loginFrame;
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(760, 560);
-        setLocationRelativeTo(null);
+        UiUtil.styleWindow(this, 900, 700);
         getContentPane().setBackground(UiUtil.BG);
         setLayout(new BorderLayout());
 

@@ -23,8 +23,7 @@ public class AdmissionFrame extends JFrame {
         this.loginFrame = loginFrame;
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(860, 600);
-        setLocationRelativeTo(null);
+        UiUtil.styleWindow(this, 980, 720);
         getContentPane().setBackground(UiUtil.BG);
         setLayout(new BorderLayout());
 
